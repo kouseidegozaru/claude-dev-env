@@ -3,6 +3,9 @@
 各原則の裏付けとなる研究・実践報告。2026-11 時点の Web 調査。
 確度: 【確】原典ページ（abstract 含む）を開いて確認 / 【検】検索結果のみ。数値は原典の条件下のもので、一般化には注意。
 
+「→ 指針」列の §番号は旧版 SKILL.md の節。現行の置き場: §0→規模判定、§1→M1〜M3・workflow.md、§2→M4・workflow.md、§3→M5・M9・delegation.md、
+§4→M6〜M8・verification.md、§5→M10〜M12・完了報告テンプレート・workflow.md、§6→L5、原理1〜4→根本原理1〜4。
+
 ## 自己修正・検証
 
 | 知見 | 出典 | 確度 | → 指針 |
@@ -69,6 +72,25 @@
 | LLM は自分の能力・成功確率を過大に見積もり、多段の作業では進むほど過信が強まる | "Do Large Language Models Know What They Are Capable Of?" 2025 https://arxiv.org/abs/2512.24661 | 確 | §5 確度は根拠の種類で書く（対策そのものは推論） |
 | エージェントは要件が十分か不足しているかを見分けにくい。不足情報を質問できると成績が大きく上がる | Ambig-SWE 2025 https://arxiv.org/abs/2502.13069 | 確 | §1 不足情報を列挙する |
 | AI 支援の導入後、コードの重複が増えたという報告（業界調査、査読なし） | GitClear 報告の二次報道 https://leaddev.com/software-quality/how-ai-generated-code-accelerates-technical-debt | 検 | §5(d) 既存の慣習への適合 |
+
+## 現行モデルとの関係（2026-12-01 追記）
+
+上の「自己修正・検証」の研究は、主に 2023〜2024 年発表で、当時のモデルでの結果。現行の主な利用モデルは Claude Opus 5 系で、
+自己検証の振る舞いは変わっている。そのため独立検証は既定でオフにし、条件付きの例外だけ残す（SKILL.md M7、verification.md 冒頭）。
+
+| 知見 | 出典 | 確度 | → 指針 |
+|---|---|---|---|
+| Opus 5 は指示なしで自分の作業を検証する。「最終検証の手順を入れよ」「サブエージェントで検証せよ」のような明示的な検証指示は過剰検証を招き、外すと質を落とさずにトークンが減る。サンプル指示 "do not use subagents to verify or double-check your own work." | Anthropic "Prompting Claude Opus 5" https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5 （取得 2026-12-01） | 確（原文） | 独立検証を既定オフ（M7）。作業後の自己確認・見直しを指示する行を本文に書かない |
+| 不可逆操作・意思決定に使う数値・実行で落とせない他人向け成果物では、誤りのコストが検証1体分のトークンより大きい | 推論（上の公式指針の例外としての扱い。対照データなし） | 推測 | M7 の4条件だけ独立検証を残す。拾える誤りの量は未検証 |
+| Claude Code ではスキル本文は自動圧縮後に先頭 5,000 トークンだけ再添付される | Claude Code ドキュメント https://code.claude.com/docs/en/skills | 確 | SKILL.md を 8KB 以下（推定 5,000 トークン未満）にし、規則をすべて本文に置く |
+
+## 規則の数・衝突（2026-12-01 追記）
+
+| 知見 | 出典 | 確度 | → 指針 |
+|---|---|---|---|
+| 規則数 10→160 で遵守が崩れ、80 規則で全モデル・全形式・全配置で完全遵守率 0。markdown 形式の一貫した優位はなし | Eliav "Prompt Design at Scale" 2026 https://arxiv.org/abs/2607.19257 | 確（abstract。単著プレプリント） | 本文の規則を 25 項目以内に数えて上限にする。形式より数と配置 |
+| 指示を積むと遵守率が非線形に低下し、崩れの主因は指示同士の衝突。強いモデルでは指示の書き直しの効果はほぼ無い | Anand & Chattaraj "Instruction Stacking Collapse" 2026 https://arxiv.org/abs/2608.02639 | 確（abstract） | 既知の衝突（試行錯誤の委譲 vs 逐次ループは委譲しない）を M5 の1行に両側を書いて解く |
+| 指示数が増えると性能が一貫して低下する | Harada+ "When Instructions Multiply" (ManyIFEval) EMNLP Findings 2025 https://arxiv.org/abs/2509.21051 | 検 | 同上 |
 
 ## 根拠が弱い・見つからなかったもの
 
