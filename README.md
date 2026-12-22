@@ -13,6 +13,7 @@ skills/breakthrough/     多数のサブエージェントで革新的な解を�
 skills/kansei/           参考作品の感性を学習→制作→講評（測定スクリプト同梱）
 skills/keiyaku/          契約数の増加: ファネル診断→施策の優先順位→A/B 検証（計算スクリプト同梱）
 skills/fukan/            俯瞰: メタ視点で作業品質を上げる（委譲・独立検証・完了判定。核は CLAUDE.md で常時適用）
+skills/outcome-brief/    AI への依頼文を整える: 手順ではなくゴール・良し悪しの決まり方・固有の事情で組み立て直す
 skills/bgm-compose/      BGM作曲: 仕様書→MIDI→実録サンプル描画→計測マスタリング（作曲・ギター音作り・楽器台帳を統合、スクリプト同梱）
 licenses/                同梱物のライセンス
 README.md                このファイル。配布物には含まれない（export-ignore）
